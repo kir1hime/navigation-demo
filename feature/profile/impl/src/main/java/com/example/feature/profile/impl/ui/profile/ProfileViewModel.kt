@@ -3,16 +3,15 @@ package com.example.feature.profile.impl.ui.profile
 import com.example.core.base.base_view_model.BaseViewModel
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
+import dagger.assisted.AssistedInject
 import dagger.hilt.android.lifecycle.HiltViewModel
-import javax.inject.Inject
 
-@HiltViewModel
-class ProfileViewModel @Inject constructor(
-    @Assisted private val firstName: String,
-    @Assisted private val lastName: String
+@HiltViewModel(assistedFactory = ProfileViewModel.Factory::class)
+class ProfileViewModel @AssistedInject constructor(
+    @Assisted("firstName") private val firstName: String,
+    @Assisted("lastName") private val lastName: String
+) : BaseViewModel<ProfileContract.Event, ProfileContract.State, ProfileContract.Effect>() {
 
-) :
-    BaseViewModel<ProfileContract.Event, ProfileContract.State, ProfileContract.Effect>() {
     override fun initState() = ProfileContract.State(firstName = firstName, lastName = lastName)
 
     override fun handleEvent(event: ProfileContract.Event) {
@@ -36,7 +35,9 @@ class ProfileViewModel @Inject constructor(
 
     @AssistedFactory
     interface Factory {
-        fun create(firstName: String, lastName: String): ProfileViewModel
+        fun create(
+            @Assisted("firstName") firstName: String,
+            @Assisted("lastName") lastName: String
+        ): ProfileViewModel
     }
-
 }

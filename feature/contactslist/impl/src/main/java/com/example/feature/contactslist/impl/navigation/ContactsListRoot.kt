@@ -2,10 +2,12 @@ package com.example.feature.contactslist.impl.navigation
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.runtime.Composable
+import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
 import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
+import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import com.example.feature.contactslist.api.external_key.ContactsListFeatureKey
 import com.example.feature.contactslist.impl.ui.contact_details.ContactDetailsContract
@@ -32,6 +34,10 @@ internal fun ListFeatureRoot(
 
     NavDisplay(
         backStack = internalBackStack,
+        entryDecorators = listOf(
+            rememberSaveableStateHolderNavEntryDecorator(),
+            rememberViewModelStoreNavEntryDecorator(),
+        ),
         entryProvider = entryProvider {
             entry<InternalKey.ContactsListKey> {
                 ContactsListScreen(
@@ -50,9 +56,8 @@ internal fun ListFeatureRoot(
             entry<InternalKey.ContactDetailsKey> { key ->
                 ContactDetailsScreen(index = key.index, onNavigationEffect = { effect ->
                     when (effect) {
-                        is ContactDetailsContract.Effect.NavigateToContacts -> internalBackStack.add(
-                            InternalKey.ContactsListKey
-                        )
+                        is ContactDetailsContract.Effect.NavigateToContacts -> internalBackStack.removeLastOrNull();
+
                     }
                 })
             }

@@ -11,3 +11,4 @@ internal sealed interface InternalKey : NavKey {
     @Serializable
     data class EditProfileKey(val firstName: String, val lastName: String) : InternalKey
 }
+

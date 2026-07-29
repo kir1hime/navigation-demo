@@ -20,10 +20,8 @@ abstract class BaseViewModel<UIEvent : ViewEvent, UIState : ViewState, UIEffect 
     abstract fun initState(): UIState
     protected abstract fun handleEvent(event: UIEvent)
 
-    private val initialState by lazy { initState() }
-
-    private val _state: MutableState<UIState> = mutableStateOf(initialState)
-    val state: State<UIState> = _state
+    private val _state: MutableState<UIState> by lazy { mutableStateOf(initState()) }
+    val state: State<UIState> get() = _state
 
     private val _event: MutableSharedFlow<UIEvent> = MutableSharedFlow()
     val event: SharedFlow<UIEvent> = _event

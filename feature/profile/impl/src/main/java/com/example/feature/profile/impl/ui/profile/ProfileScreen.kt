@@ -21,9 +21,11 @@ import com.example.core.base.effect_consumer.EffectConsumer
 
 @Composable
 internal fun ProfileScreen(
-    viewModel: ProfileViewModel = hiltViewModel(),
     firstName: String,
     lastName: String,
+    viewModel: ProfileViewModel = hiltViewModel<ProfileViewModel, ProfileViewModel.Factory>(
+        creationCallback = { factory -> factory.create(firstName, lastName) }
+    ),
     onNavigateEffect: (ProfileContract.Effect) -> Unit
 ) {
 
