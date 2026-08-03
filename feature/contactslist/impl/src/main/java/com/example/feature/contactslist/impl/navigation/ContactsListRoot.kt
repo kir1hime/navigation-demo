@@ -19,7 +19,7 @@ import com.example.feature.contactslist.impl.ui.contacts.ContactsListScreen
 @Composable
 internal fun ListFeatureRoot(
     listTitle: String,
-    onExitListFeature: () -> Unit
+    onExitListFeature: (String) -> Unit
 ) {
     val internalBackStack = rememberNavBackStack(InternalKey.ContactsListKey)
 
@@ -28,7 +28,7 @@ internal fun ListFeatureRoot(
     }
 
     BackHandler(enabled = internalBackStack.size == 1) {
-        onExitListFeature()
+        onExitListFeature("Some message")
     }
 
 
@@ -48,7 +48,9 @@ internal fun ListFeatureRoot(
                                 InternalKey.ContactDetailsKey(effect.index)
                             )
 
-                            is ContactsContract.Effect.NavigateToProfile -> internalBackStack.removeLastOrNull()
+                            is ContactsContract.Effect.NavigateToProfile -> {
+                                onExitListFeature(effect.backMessage)
+                            }
                         }
                     }
                 )

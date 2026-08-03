@@ -11,9 +11,11 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
+import androidx.navigation3.runtime.result.rememberResultEventBusNavEntryDecorator
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
+import androidx.navigation3.runtime.result.LocalResultEventBus
 import androidx.navigation3.ui.NavDisplay
 import com.example.feature.contactslist.api.external_key.ContactsListFeatureKey
 import com.example.feature.contactslist.impl.navigation.ContactsListNavigationCallBacks
@@ -57,21 +59,27 @@ fun App(modifier: Modifier = Modifier) {
         entryDecorators = listOf(
             rememberSaveableStateHolderNavEntryDecorator(),
             rememberViewModelStoreNavEntryDecorator(),
+            rememberResultEventBusNavEntryDecorator()
         ),
         entryProvider = entryProvider {
-            profileFeatureEntryBuilder(navigationCallBacks = object : ProfileNavigationCallBacks {
-                override fun onExitFeature() {
-                    backStack.removeLastOrNull()
-                }
 
-                override fun navigateToContactsFeature(title: String) {
-                    backStack.add(ContactsListFeatureKey(contactsListTitle = title))
-                }
+            profileFeatureEntryBuilder(
+                navigationCallBacks = object : ProfileNavigationCallBacks {
 
-            })
+                    override fun onExitFeature() {
+                        backStack.removeLastOrNull()
+                    }
+
+                    override fun navigateToContactsFeature(title: String) {
+                        backStack.add(ContactsListFeatureKey(contactsListTitle = title))
+                    }
+
+                })
             contactsListFeatureEntryBuilder(navigationCallBacks = object :
                 ContactsListNavigationCallBacks {
-                override fun onExitFeature() {
+                val resultBus = LocalResultEventBus.current
+                override fun onExitFeature(backMessage: String) {
+                    resultBus.sendResult(result = backMessage)
                     backStack.removeLastOrNull()
                 }
             })

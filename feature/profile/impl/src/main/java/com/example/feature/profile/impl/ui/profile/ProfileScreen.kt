@@ -12,6 +12,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -21,19 +22,21 @@ import com.example.core.base.effect_consumer.EffectConsumer
 
 @Composable
 internal fun ProfileScreen(
+    message: String,
     firstName: String,
     lastName: String,
     viewModel: ProfileViewModel = hiltViewModel<ProfileViewModel, ProfileViewModel.Factory>(
-        creationCallback = { factory -> factory.create(firstName, lastName) }
+        creationCallback = { factory -> factory.create(firstName, lastName, message) }
     ),
-    onNavigateEffect: (ProfileContract.Effect) -> Unit
+    onEffect: (ProfileContract.Effect) -> Unit
 ) {
 
     EffectConsumer(viewModel.effect) { effect ->
-        onNavigateEffect(effect)
+        onEffect(effect)
     }
 
     ProfileContent(
+        message = message,
         firstName = firstName,
         lastName = lastName,
         onEvent = viewModel::setEvent
@@ -44,10 +47,13 @@ internal fun ProfileScreen(
 @Composable
 fun ProfileContent(
     modifier: Modifier = Modifier,
+    message: String,
     firstName: String,
     lastName: String,
     onEvent: (ProfileContract.Event) -> Unit
 ) {
+    val context = LocalContext.current
+
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -79,6 +85,7 @@ fun ProfileContent(
 @Composable
 private fun PreviewProfileScreen() {
     ProfileContent(
+        message = "Lalala",
         modifier = Modifier,
         firstName = "Name",
         lastName = "Last name",

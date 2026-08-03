@@ -13,6 +13,7 @@ sealed interface ProfileContract {
     sealed interface Effect : ViewEffect {
         data class NavigateToEditProfile(val firstName: String, val lastName: String) : Effect
         data class NavigateToContacts(val title: String) : Effect
+        data class ShowToast(val message: String) : Effect
 
     }
 

@@ -1,5 +1,5 @@
 package com.example.feature.contactslist.impl.navigation
 
 interface ContactsListNavigationCallBacks {
-    fun onExitFeature()
+    fun onExitFeature(backMessage: String)
 }
