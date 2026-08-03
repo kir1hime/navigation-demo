@@ -3,7 +3,6 @@ package com.example.feature.profile.impl.navigation
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
 import androidx.navigation3.runtime.EntryProviderScope
@@ -29,7 +28,7 @@ internal fun ProfileFeatureRoot(
     onExitProfileFeature: () -> Unit,
     navigateToContacts: (String) -> Unit
 ) {
-    val internalBackStack: NavBackStack<InternalKey> = rememberProfielFeatureBackStack(
+    val internalBackStack: NavBackStack<InternalKey> = rememberProfileFeatureBackStack(
         InternalKey.ProfileViewKey(
             firstName = userFirstName,
             lastName = userLastName
