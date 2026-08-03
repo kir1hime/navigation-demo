@@ -21,7 +21,7 @@ class ContactsViewModel @Inject constructor() :
 
             is ContactsContract.Event.OnProfileButtonClick -> {
                 setEffect {
-                    ContactsContract.Effect.NavigateToProfile("Some message")
+                    ContactsContract.Effect.NavigateToProfile("From contacts message")
                 }
             }
         }

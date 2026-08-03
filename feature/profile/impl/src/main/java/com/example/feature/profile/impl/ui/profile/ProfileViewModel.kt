@@ -9,17 +9,11 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 @HiltViewModel(assistedFactory = ProfileViewModel.Factory::class)
 class ProfileViewModel @AssistedInject constructor(
     @Assisted("firstName") private val firstName: String,
-    @Assisted("lastName") private val lastName: String,
-    @Assisted("message") private val message: String
+    @Assisted("lastName") private val lastName: String
 ) : BaseViewModel<ProfileContract.Event, ProfileContract.State, ProfileContract.Effect>() {
 
     override fun initState() = ProfileContract.State(firstName = firstName, lastName = lastName)
 
-    init {
-        setEffect {
-            ProfileContract.Effect.ShowToast(message)
-        }
-    }
 
     override fun handleEvent(event: ProfileContract.Event) {
         when (event) {
@@ -37,6 +31,12 @@ class ProfileViewModel @AssistedInject constructor(
                     ProfileContract.Effect.NavigateToContacts(title = "Contacts List")
                 }
             }
+
+            is ProfileContract.Event.OnShowToast -> {
+                setEffect {
+                    ProfileContract.Effect.ShowToast(event.message)
+                }
+            }
         }
     }
 
@@ -44,8 +44,7 @@ class ProfileViewModel @AssistedInject constructor(
     interface Factory {
         fun create(
             @Assisted("firstName") firstName: String,
-            @Assisted("lastName") lastName: String,
-            @Assisted("message") message: String
+            @Assisted("lastName") lastName: String
         ): ProfileViewModel
     }
 }

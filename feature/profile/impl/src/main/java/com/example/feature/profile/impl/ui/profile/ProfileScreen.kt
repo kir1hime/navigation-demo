@@ -9,10 +9,11 @@ import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.State
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -22,21 +23,27 @@ import com.example.core.base.effect_consumer.EffectConsumer
 
 @Composable
 internal fun ProfileScreen(
-    message: String,
+    messageState: State<String?>,
     firstName: String,
     lastName: String,
     viewModel: ProfileViewModel = hiltViewModel<ProfileViewModel, ProfileViewModel.Factory>(
-        creationCallback = { factory -> factory.create(firstName, lastName, message) }
+        creationCallback = { factory -> factory.create(firstName, lastName) }
     ),
     onEffect: (ProfileContract.Effect) -> Unit
 ) {
 
+    val message = messageState.value
+
+    LaunchedEffect(message) {
+        if (!message.isNullOrBlank()) {
+          viewModel.setEvent((ProfileContract.Event.OnShowToast(message)))
+        }
+    }
     EffectConsumer(viewModel.effect) { effect ->
         onEffect(effect)
     }
 
     ProfileContent(
-        message = message,
         firstName = firstName,
         lastName = lastName,
         onEvent = viewModel::setEvent
@@ -47,12 +54,10 @@ internal fun ProfileScreen(
 @Composable
 fun ProfileContent(
     modifier: Modifier = Modifier,
-    message: String,
     firstName: String,
     lastName: String,
     onEvent: (ProfileContract.Event) -> Unit
 ) {
-    val context = LocalContext.current
 
     Column(
         modifier = Modifier
@@ -85,7 +90,6 @@ fun ProfileContent(
 @Composable
 private fun PreviewProfileScreen() {
     ProfileContent(
-        message = "Lalala",
         modifier = Modifier,
         firstName = "Name",
         lastName = "Last name",

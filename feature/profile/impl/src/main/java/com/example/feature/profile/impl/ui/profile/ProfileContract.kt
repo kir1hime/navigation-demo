@@ -8,6 +8,7 @@ sealed interface ProfileContract {
     sealed interface Event : ViewEvent {
         data object OnEditProfileButtonClick : Event
         data object OnContactsButtonClick : Event
+        data class OnShowToast(val message: String) : Event
     }
 
     sealed interface Effect : ViewEffect {

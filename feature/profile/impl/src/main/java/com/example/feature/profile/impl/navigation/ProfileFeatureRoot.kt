@@ -3,6 +3,7 @@ package com.example.feature.profile.impl.navigation
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
 import androidx.navigation3.runtime.EntryProviderScope
@@ -17,11 +18,12 @@ import com.example.feature.profile.impl.ui.edit_profile.EditProfileContract
 import com.example.feature.profile.impl.ui.edit_profile.EditProfileScreen
 import com.example.feature.profile.impl.ui.profile.ProfileContract
 import com.example.feature.profile.impl.ui.profile.ProfileScreen
+import androidx.compose.runtime.State
 
 
 @Composable
 internal fun ProfileFeatureRoot(
-    message: String,
+    messageState: State<String?>,
     userFirstName: String,
     userLastName: String,
     onExitProfileFeature: () -> Unit,
@@ -44,6 +46,7 @@ internal fun ProfileFeatureRoot(
 
     val context = LocalContext.current
 
+
     NavDisplay(
         backStack = internalBackStack,
         entryDecorators = listOf(
@@ -54,7 +57,7 @@ internal fun ProfileFeatureRoot(
             when (key) {
                 is InternalKey.ProfileViewKey -> NavEntry(key) {
                     ProfileScreen(
-                        message = message,
+                        messageState = messageState,
                         firstName = key.firstName,
                         lastName = key.lastName,
                         onEffect = { effect ->
@@ -73,7 +76,7 @@ internal fun ProfileFeatureRoot(
                                 }
 
                                 is ProfileContract.Effect.ShowToast -> {
-                                    Toast.makeText(context, effect.message, Toast.LENGTH_LONG)
+                                    Toast.makeText(context, effect.message, Toast.LENGTH_SHORT)
                                         .show()
                                 }
                             }
@@ -99,21 +102,18 @@ internal fun ProfileFeatureRoot(
 }
 
 fun EntryProviderScope<NavKey>.profileFeatureEntryBuilder(
-
     navigationCallBacks: ProfileNavigationCallBacks
 ) {
     entry<ProfileFeatureKey> { key ->
-        val resultState = LocalResultEventBus
-            .current
-            .conflateAsState<String?>(null)
-        val message = resultState.value
+        val resultState = LocalResultEventBus.current.conflateAsState<String?>(null)
 
         ProfileFeatureRoot(
-            message = message ?: "Error message",
+            messageState = resultState,
             userFirstName = key.firstName,
             userLastName = key.lastName,
             onExitProfileFeature = navigationCallBacks::onExitFeature,
             navigateToContacts = navigationCallBacks::navigateToContactsFeature
         )
+
     }
 }

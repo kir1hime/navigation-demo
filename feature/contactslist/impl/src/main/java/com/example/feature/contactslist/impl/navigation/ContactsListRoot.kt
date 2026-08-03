@@ -8,6 +8,8 @@ import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
+import androidx.navigation3.runtime.result.LocalResultEventBus
+import androidx.navigation3.runtime.result.rememberResultEventBusNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import com.example.feature.contactslist.api.external_key.ContactsListFeatureKey
 import com.example.feature.contactslist.impl.ui.contact_details.ContactDetailsContract
@@ -17,7 +19,7 @@ import com.example.feature.contactslist.impl.ui.contacts.ContactsListScreen
 
 
 @Composable
-internal fun ListFeatureRoot(
+internal fun ContactsListFeatureRoot(
     listTitle: String,
     onExitListFeature: (String) -> Unit
 ) {
@@ -31,12 +33,12 @@ internal fun ListFeatureRoot(
         onExitListFeature("Some message")
     }
 
-
     NavDisplay(
         backStack = internalBackStack,
         entryDecorators = listOf(
             rememberSaveableStateHolderNavEntryDecorator(),
             rememberViewModelStoreNavEntryDecorator(),
+            rememberResultEventBusNavEntryDecorator()
         ),
         entryProvider = entryProvider {
             entry<InternalKey.ContactsListKey> {
@@ -51,17 +53,21 @@ internal fun ListFeatureRoot(
                             is ContactsContract.Effect.NavigateToProfile -> {
                                 onExitListFeature(effect.backMessage)
                             }
+
                         }
                     }
                 )
             }
             entry<InternalKey.ContactDetailsKey> { key ->
-                ContactDetailsScreen(index = key.index, onNavigationEffect = { effect ->
-                    when (effect) {
-                        is ContactDetailsContract.Effect.NavigateToContacts -> internalBackStack.removeLastOrNull();
 
-                    }
-                })
+                ContactDetailsScreen(
+                    index = key.index,
+                    onNavigationEffect = { effect ->
+                        when (effect) {
+                            is ContactDetailsContract.Effect.NavigateToContacts -> internalBackStack.removeLastOrNull()
+
+                        }
+                    })
             }
         }
     )
@@ -72,9 +78,14 @@ fun EntryProviderScope<NavKey>.contactsListFeatureEntryBuilder(
     navigationCallBacks: ContactsListNavigationCallBacks
 ) {
     entry<ContactsListFeatureKey> { key ->
-        ListFeatureRoot(
+        val resultBus = LocalResultEventBus.current
+
+        ContactsListFeatureRoot(
             key.contactsListTitle,
-            onExitListFeature = navigationCallBacks::onExitFeature,
+            onExitListFeature = { message ->
+                resultBus.sendResult(result = message)
+                navigationCallBacks.onExitFeature()
+            },
         )
     }
 }
