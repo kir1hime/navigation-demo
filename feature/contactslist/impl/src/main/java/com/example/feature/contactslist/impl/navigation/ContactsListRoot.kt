@@ -83,7 +83,7 @@ fun EntryProviderScope<NavKey>.contactsListFeatureEntryBuilder(
         ContactsListFeatureRoot(
             key.contactsListTitle,
             onExitListFeature = { message ->
-                resultBus.sendResult(result = message)
+                resultBus.sendResult(resultKey = "SOME_KEY", result = message)
                 navigationCallBacks.onExitFeature()
             },
         )

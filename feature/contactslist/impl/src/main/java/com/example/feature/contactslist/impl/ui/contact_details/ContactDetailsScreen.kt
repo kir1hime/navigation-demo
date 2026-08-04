@@ -36,7 +36,7 @@ internal fun ContactDetailsScreen(
 }
 
 @Composable
-fun ContactDetailsContent(
+internal fun ContactDetailsContent(
     modifier: Modifier = Modifier,
     contactIndex: Int,
     onEvent: (ContactDetailsContract.Event) -> Unit

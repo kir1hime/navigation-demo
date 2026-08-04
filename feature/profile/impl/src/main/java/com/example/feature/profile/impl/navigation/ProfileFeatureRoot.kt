@@ -91,6 +91,9 @@ internal fun ProfileFeatureRoot(
                             when (effect) {
                                 is EditProfileContract.Effect.NavigateToProfile ->
                                     internalBackStack.removeLastOrNull()
+
+                                is EditProfileContract.Effect.NavigateToContacts ->
+                                    navigateToContacts(effect.title)
                             }
                         }
                     )
@@ -104,7 +107,10 @@ fun EntryProviderScope<NavKey>.profileFeatureEntryBuilder(
     navigationCallBacks: ProfileNavigationCallBacks
 ) {
     entry<ProfileFeatureKey> { key ->
-        val resultState = LocalResultEventBus.current.conflateAsState<String?>(null)
+        val resultState = LocalResultEventBus.current.conflateAsState<String?>(
+            resultKey = "SOME_KEY",
+            defaultValue = null
+        )
 
         ProfileFeatureRoot(
             messageState = resultState,

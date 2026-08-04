@@ -5,7 +5,7 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 
 @HiltViewModel
-class ContactDetailsViewModel @Inject constructor() :
+internal class ContactDetailsViewModel @Inject constructor() :
     BaseViewModel<ContactDetailsContract.Event, ContactDetailsContract.State, ContactDetailsContract.Effect>() {
     override fun initState() = ContactDetailsContract.State
 

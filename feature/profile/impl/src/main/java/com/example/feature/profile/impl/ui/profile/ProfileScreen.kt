@@ -36,7 +36,7 @@ internal fun ProfileScreen(
 
     LaunchedEffect(message) {
         if (!message.isNullOrBlank()) {
-          viewModel.setEvent((ProfileContract.Event.OnShowToast(message)))
+            viewModel.setEvent((ProfileContract.Event.OnShowToast(message)))
         }
     }
     EffectConsumer(viewModel.effect) { effect ->
@@ -52,7 +52,7 @@ internal fun ProfileScreen(
 }
 
 @Composable
-fun ProfileContent(
+internal fun ProfileContent(
     modifier: Modifier = Modifier,
     firstName: String,
     lastName: String,

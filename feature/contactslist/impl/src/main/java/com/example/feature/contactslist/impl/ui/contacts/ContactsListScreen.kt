@@ -37,7 +37,7 @@ internal fun ContactsListScreen(
 }
 
 @Composable
-fun ContactsListContent(
+internal fun ContactsListContent(
     modifier: Modifier = Modifier,
     listTitle: String,
     onEvent: (ContactsContract.Event) -> Unit

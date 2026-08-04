@@ -4,7 +4,7 @@ import com.example.core.base.base_view_model.ViewEffect
 import com.example.core.base.base_view_model.ViewEvent
 import com.example.core.base.base_view_model.ViewState
 
-sealed interface ContactDetailsContract {
+internal sealed interface ContactDetailsContract {
 
     sealed interface Event : ViewEvent {
         data object OnContactButtonClick : Event

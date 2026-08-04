@@ -5,7 +5,7 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 
 @HiltViewModel
-class EditProfileViewModel @Inject constructor() :
+internal class EditProfileViewModel @Inject constructor() :
     BaseViewModel<EditProfileContract.Event, EditProfileContract.State, EditProfileContract.Effect>() {
 
     override fun initState() = EditProfileContract.State
@@ -15,6 +15,10 @@ class EditProfileViewModel @Inject constructor() :
         when (event) {
             is EditProfileContract.Event.OnProfileButtonClick -> {
                 setEffect { EditProfileContract.Effect.NavigateToProfile }
+            }
+
+            is EditProfileContract.Event.OnContactsButtonClick -> {
+                setEffect { EditProfileContract.Effect.NavigateToContacts("Contacts (Navigated from edit profile)") }
             }
         }
     }

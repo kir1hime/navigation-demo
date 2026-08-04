@@ -39,7 +39,7 @@ internal fun EditProfileScreen(
 }
 
 @Composable
-fun EditProfileContent(
+internal fun EditProfileContent(
     modifier: Modifier = Modifier,
     firstName: String,
     lastName: String,
@@ -65,6 +65,14 @@ fun EditProfileContent(
             onClick = { onEvent(EditProfileContract.Event.OnProfileButtonClick) }
         ) {
             Text(text = "Profile")
+        }
+        Button(
+            modifier = Modifier
+                .wrapContentSize()
+                .padding(top = 20.dp),
+            onClick = { onEvent(EditProfileContract.Event.OnContactsButtonClick) }
+        ) {
+            Text(text = "Contacts")
         }
     }
 

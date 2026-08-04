@@ -7,7 +7,7 @@ import dagger.assisted.AssistedInject
 import dagger.hilt.android.lifecycle.HiltViewModel
 
 @HiltViewModel(assistedFactory = ProfileViewModel.Factory::class)
-class ProfileViewModel @AssistedInject constructor(
+internal class ProfileViewModel @AssistedInject constructor(
     @Assisted("firstName") private val firstName: String,
     @Assisted("lastName") private val lastName: String
 ) : BaseViewModel<ProfileContract.Event, ProfileContract.State, ProfileContract.Effect>() {
