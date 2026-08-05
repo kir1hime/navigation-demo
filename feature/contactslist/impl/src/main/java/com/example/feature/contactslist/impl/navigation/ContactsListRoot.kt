@@ -9,7 +9,6 @@ import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.runtime.result.LocalResultEventBus
-import androidx.navigation3.runtime.result.rememberResultEventBusNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import com.example.feature.contactslist.api.external_key.ContactsListFeatureKey
 import com.example.feature.contactslist.impl.ui.contact_details.ContactDetailsContract
@@ -37,8 +36,7 @@ internal fun ContactsListFeatureRoot(
         backStack = internalBackStack,
         entryDecorators = listOf(
             rememberSaveableStateHolderNavEntryDecorator(),
-            rememberViewModelStoreNavEntryDecorator(),
-            rememberResultEventBusNavEntryDecorator()
+            rememberViewModelStoreNavEntryDecorator()
         ),
         entryProvider = entryProvider {
             entry<InternalKey.ContactsListKey> {
@@ -46,9 +44,10 @@ internal fun ContactsListFeatureRoot(
                     listTitle = listTitle,
                     onNavigationEffect = { effect ->
                         when (effect) {
-                            is ContactsContract.Effect.NavigateToContactDetails -> internalBackStack.add(
-                                InternalKey.ContactDetailsKey(effect.index)
-                            )
+                            is ContactsContract.Effect.NavigateToContactDetails ->
+                                internalBackStack.add(
+                                    InternalKey.ContactDetailsKey(effect.index)
+                                )
 
                             is ContactsContract.Effect.NavigateToProfile -> {
                                 onExitListFeature(effect.backMessage)
